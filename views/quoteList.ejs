@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head.ejs') %>
+<body>
+
+
+ <h1> Update/Delete Quotes </h1>
+
+  <form action="/">
+     <button>Home</button>
+  </form> <br><br>
+
+
+ <% for (i=0; i < quotes.length; i++) { %>
+
+
+   
+
+
+  <em>"<%=quotes[i].quote%>" </em><br>
+   <b>Author: </b><%=quotes[i].firstName%> 
+   <%=quotes[i].lastName%><br>
+   <b>Category: </b><%=quotes[i].category%> <br>
+   <b>Likes: </b><%=quotes[i].likes%> <br>
+   <a href="/quotes/edit?quoteId=<%=quotes[i].quoteId%>">UPDATE</a>
+
+
+   <a href="/quotes/delete?quoteId=<%=quotes[i].quoteId%>">DELETE</a>
+   <br><br><br><br>
+
+ <% } %>
+
+
+     <%- include('partials/footer.ejs') %>
+</body>
+</html>

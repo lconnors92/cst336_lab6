@@ -1,0 +1,50 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head.ejs') %>
+<body>
+
+
+ <h1> Update/Delete Authors </h1>
+
+  <form action="/">
+     <button>Home</button>
+  </form> <br><br>
+
+ 
+
+
+ <% for (i=0; i < authors.length; i++) { %>
+
+
+
+   <b>Author Name: </b><%=authors[i].firstName%>
+   <%=authors[i].lastName%> <br>
+
+    <b>Author Profession: </b> <%=authors[i].profession%><br>
+   <b>Author DOB: </b> <%=authors[i].dob%><br>
+   <b>Author DOD: </b> <%=authors[i].dod%><br>
+   <b>Author Gender: </b> <%=authors[i].sex%><br>
+   <b>Author Country: </b> <%=authors[i].country%><br>
+   <img width= 200 src= <%=authors[i].portrait%>> <br>
+   <b>Author Biography: </b> <%=authors[i].biography%> <br>
+
+
+
+    <a href="/author/edit?authorId=<%=authors[i].authorId%>">UPDATE</a>
+
+
+   <a href="/author/delete?authorId=<%=authors[i].authorId%>">DELETE</a>
+
+   <br><br><br><br>
+
+ <% } %>
+
+ 
+
+     <%- include('partials/footer.ejs') %>
+
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<%- include('partials/head.ejs') %>
+<body>
+    <h1>Adding a new Quote</h1>
+
+
+    <form method="POST" action="/quotes/new">
+      Quote:<br>
+   
+      <textarea name="quote" rows="5" cols="50"></textarea><br>
+      Category:
+      <input type="text" name="category"><br>
+      Likes:
+      <input type="number" name="likes">
+      <br>  <br>
+      Author first name:
+      <input type="text" name="firstName"><br>
+       Author last name:
+            <input type="text" name="lastName"><br><br>
+
+
+      <button>Add Quote</button> <br>
+      
+    </form>
+
+    
+<% if (typeof message != "undefined"){ %>
+  		 <h3><%=message%></h3>
+<% } %>
+
+<br>
+ <form action="/">
+     <button>Home</button>
+  </form>
+
+
+       <%- include('partials/footer.ejs') %>
+
+</body>
+</html>
